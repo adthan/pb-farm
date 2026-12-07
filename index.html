@@ -1,1 +1,55 @@
-
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PB FARM</title>
+<style>
+body {
+  background: #101216;
+  color: white;
+  font-family: sans-serif;
+  padding: 20px;
+}
+h1 { color: #ffc107; }
+.panel {
+  background: #20232b;
+  padding: 20px;
+  border-radius: 15px;
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+.start { background: #ffc107; }
+.stop { background: #d32f2f; color: white; }
+</style>
+</head>
+<body>
+<h1>PB FARM V.1</h1>
+<p>CONTROL PANEL</p>
+<div class="panel">
+  <h2>ไก่ 01</h2>
+  <input placeholder="ชื่อไอดี" id="account">
+  <input placeholder="หมายเลขห้อง" id="room">
+  <p id="status">สถานะ: ยังไม่เชื่อมต่อ</p>
+  <button class="start" onclick="start()">START FARM</button>
+  <button class="stop" onclick="stop()">STOP FARM</button>
+</div>
+<script>
+function start() {
+  document.getElementById('status').textContent =
+    'สถานะ: ยังไม่มีตัวเชื่อมต่อเกม';
+}
+function stop() {
+  document.getElementById('status').textContent =
+    'สถานะ: หยุดการทำงาน';
+}
+</script>
+</body>
+</html>
