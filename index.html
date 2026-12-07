@@ -41,15 +41,50 @@ input, button {
   <button class="start" onclick="start()">START FARM</button>
   <button class="stop" onclick="stop()">STOP FARM</button>
 </div>
-<script>
-function start() {
-  document.getElementById('status').textContent =
-    'สถานะ: ยังไม่มีตัวเชื่อมต่อเกม';
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getDatabase, ref, update } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDnSZoTJ7Ra2UUrxJUlZuWXQw8-HMQDHAc",
+  authDomain: "kaivc1.firebaseapp.com",
+  databaseURL: "https://kaivc1-default-rtdb.firebaseio.com",
+  projectId: "kaivc1",
+  appId: "1:545134548399:web:5fa88f351e2b30df0dcb5a"
+});
+
+const auth = getAuth(app);
+const db = getDatabase(app);
+const status = document.getElementById("status");
+
+async function login() {
+  if (auth.currentUser) return;
+  const email = prompt("กรอกอีเมล");
+  const password = prompt("กรอกรหัสผ่าน");
+  if (!email || !password) {
+    throw new Error("ยกเลิกการเข้าสู่ระบบ");
+  }
+  await signInWithEmailAndPassword(auth, email, password);
 }
-function stop() {
-  document.getElementById('status').textContent =
-    'สถานะ: หยุดการทำงาน';
+
+async function command(action) {
+  try {
+    await login();
+    await update(ref(db, "farm/01"), {
+      account: document.getElementById("account").value,
+      room: document.getElementById("room").value,
+      command: action,
+      updatedAt: Date.now()
+    });
+    status.textContent = "สถานะ: บันทึกคำสั่ง " + action + " แล้ว";
+  } catch (error) {
+    status.textContent = "ผิดพลาด: " + error.message;
+  }
 }
+
+window.start = () => command("start");
+window.stop = () => command("stop");
 </script>
 </body>
 </html>
